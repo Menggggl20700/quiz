@@ -1,0 +1,205 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title> Quiz </title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+    <div class="container">
+      <div id="inicio" class="fade show">
+        <h2>Quiz sobre Enzos</h2>
+        <h4>
+          Você já se perguntou se é um Enzo? Ou algum dos seus amigos fez essa
+          pergunta? Com esse quiz, você pode sanar de vez essa dúvida! Aperte o
+          botão e faça agora mesmo!
+        </h4>
+        <br /><br />
+        <button onclick="comecar()">Começar</button>
+      </div>
+
+      <div id="pergunta1" class="fade" style="display: none;">
+        <h2>Qual é o seu jogo favorito?</h2>
+        <select id="jogo">
+          <option value="roblox">Roblox</option>
+          <option value="mine">Minecraft</option>
+          <option value="ff">Free Fire</option>
+          <option value="lixo">Brawl Stars</option>
+        </select>
+        <br />
+        <button onclick="proxima1()">Próxima pergunta</button>
+      </div>
+
+      <div id="pergunta2" class="fade" style="display: none;">
+        <h2>Você gosta de Brainrots — como Tralalelo Tralala?</h2>
+        <select id="brainrot">
+          <option value="sim2">Sim</option>
+          <option value="nao2">Não</option>
+        </select>
+        <br />
+        <button onclick="proxima2()">Próxima pergunta</button>
+      </div>
+
+      <div id="pergunta3" class="fade" style="display: none;">
+        <h2>Alguém já te chamou de Enzo?</h2>
+        <select id="enzo">
+          <option value="sim3">Sim</option>
+          <option value="nao3">Não</option>
+        </select>
+        <br />
+        <button onclick="proxima3()">Próxima pergunta</button>
+      </div>
+
+      <div id="pergunta4" class="fade" style="display: none;">
+        <h2>Você tem um canal de YouTube sobre jogos?</h2>
+        <select id="canal">
+          <option value="sim4">Sim</option>
+          <option value="nao4">Não</option>
+        </select>
+        <br />
+        <button onclick="proxima4()">Próxima pergunta</button>
+      </div>
+
+      <div id="pergunta5" class="fade" style="display: none;">
+        <h2>Você joga Bloxfruit?</h2>
+        <select id="blox">
+          <option value="sim5">Sim</option>
+          <option value="nao5">Não</option>
+        </select>
+        <br />
+        <button onclick="proxima5()">Próxima pergunta</button>
+      </div>
+
+      <div id="pergunta6" class="fade" style="display: none;">
+        <h2>Você nasceu depois ou antes de 2010?</h2>
+        <select id="ano">
+          <option value="depois">Depois</option>
+          <option value="antes">Antes</option>
+        </select>
+        <br />
+        <button onclick="proxima6()">Próxima pergunta</button>
+      </div>
+
+      <div id="pergunta7" class="fade" style="display: none;">
+        <h2>Você é tímido?</h2>
+        <select id="timido">
+          <option value="sim7">Sim</option>
+          <option value="nao7">Não</option>
+        </select>
+        <br />
+        <button onclick="proxima7()">Próxima pergunta</button>
+      </div>
+
+      <div id="pergunta8" class="fade" style="display: none;">
+        <h2>Você baixou o TikTok antes de completar 10 anos?</h2>
+        <select id="tictoc">
+          <option value="sim8">Sim</option>
+          <option value="nao8">Não</option>
+        </select>
+        <br />
+        <button onclick="proxima8()">Próxima pergunta</button>
+      </div>
+
+      <div id="pergunta9" class="fade" style="display: none;">
+        <h2>Você assiste o canal Enaldinho?</h2>
+        <select id="lixao">
+          <option value="sim9">Sim</option>
+          <option value="nao9">Não</option>
+        </select>
+        <br />
+        <button onclick="proxima9()">Próxima pergunta</button>
+      </div>
+
+      <div id="pergunta10" class="fade" style="display: none;">
+        <h2>Os seus pais são separados?</h2>
+        <select id="pais">
+          <option value="sim10">Sim</option>
+          <option value="nao10">Não</option>
+        </select>
+        <br />
+        <button onclick="proxima10()">Ver resultado</button>
+      </div>
+
+      <div id="resultado" class="fade" style="display: none;">
+        <h2>Parabéns! Você é 100% Enzo!</h2>
+        <h4>
+          Os Enzos são muitos populares pelo Brasil. Enzos jogam Roblox,
+          assistem TikTok na maior parte do dia e amam Brainrots. Muitos se
+          envergonham em ser Enzo, mas você não deve se sentir assim! Ser Enzo
+          é mais que um nome — é um estado de espírito. Não lute contra o
+          destino. Aceite. Abrace. Seja o Enzo que o mundo precisa.
+        </h4>
+        <img
+          src="https://preview.redd.it/ht6u1wlk5zp91.jpg?width=640&crop=smart&auto=webp&s=828a11b3624e3cc35097ee73594f30ac74010cbc"
+          alt="Imagem do Enzo Supremo"
+        />
+        <button onclick="proxima11()">Próximo</button>
+      </div>
+
+      <div id="fotodoinfeliz" class="fade" style="display: none;">
+        <img src="imagem/1000060725.png"/>
+      </div>
+    </div>
+
+    <script>
+      function mostrarComFade(id) {
+        const todas = document.querySelectorAll(".fade");
+        todas.forEach((el) => {
+          el.classList.remove("show");
+          el.style.display = "none";
+        });
+
+        const elemento = document.getElementById(id);
+        elemento.style.display = "block";
+        setTimeout(() => elemento.classList.add("show"), 50);
+      }
+
+      function comecar() {
+        mostrarComFade("pergunta1");
+      }
+
+      function proxima1() {
+        mostrarComFade("pergunta2");
+      }
+
+      function proxima2() {
+        mostrarComFade("pergunta3");
+      }
+
+      function proxima3() {
+        mostrarComFade("pergunta4");
+      }
+
+      function proxima4() {
+        mostrarComFade("pergunta5");
+      }
+
+      function proxima5() {
+        mostrarComFade("pergunta6");
+      }
+
+      function proxima6() {
+        mostrarComFade("pergunta7");
+      }
+
+      function proxima7() {
+        mostrarComFade("pergunta8");
+      }
+
+      function proxima8() {
+        mostrarComFade("pergunta9");
+      }
+
+      function proxima9() {
+        mostrarComFade("pergunta10");
+      }
+
+      function proxima10() {
+        mostrarComFade("resultado");
+      }
+
+      function proxima11() {
+        mostrarComFade("fotodoinfeliz");
+      }
+    </script>
+  </body>
+</html>
